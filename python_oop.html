@@ -1,0 +1,368 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python OOP | Polymorphism &amp; Encapsulation</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;font:16px/1.65 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);--bg:#f6f8fb;--panel:#fff;--ink:#14243b;--muted:#53657b;--line:#dce4ee;--accent:#185caa;--soft:#eaf3ff}body.dark{--bg:#0b1322;--panel:#131f32;--ink:#e8f0ff;--muted:#b0bfd4;--line:#30415a;--accent:#8ab9ff;--soft:#1e3555}a{color:var(--accent)}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:8px;background:#185caa;color:#fff;padding:8px 15px;font-weight:650;transition:transform .2s,background .2s}button:hover{background:#2975ce;transform:translateY(-1px)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e8a232;outline-offset:3px}.secondary{background:var(--soft);color:var(--ink)}.top{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:12px 4vw}.top strong{margin-right:auto}.top button{font-size:13px}.layout{display:grid;grid-template-columns:252px minmax(0,900px);max-width:1240px;margin:auto;gap:30px;padding:24px}.sidebar{position:sticky;top:82px;align-self:start;max-height:calc(100vh - 100px);overflow:auto}.sidebar a{display:block;text-decoration:none;color:var(--muted);padding:8px 13px;border-radius:7px;font-size:14px}.sidebar a:hover,.sidebar a.active{background:var(--soft);color:var(--accent)}.search{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);margin:0 0 14px}.hero{background:linear-gradient(115deg,#102544,#185caa);color:white;border-radius:20px;padding:42px 34px;margin-bottom:25px}.hero h1{font-size:clamp(29px,4vw,48px);line-height:1.12;margin:10px 0 14px;letter-spacing:-1.7px}.eyebrow,.meta{font-size:12px;font-weight:750;letter-spacing:1px;text-transform:uppercase}.hero p{max-width:620px;color:#dcecff}.stats{display:flex;flex-wrap:wrap;gap:24px;margin-top:23px}.stats strong{display:block;font-size:24px;color:white}.stats span{font-size:13px;color:#dcecff}section{margin-bottom:26px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}.sectionhead{border-bottom:1px solid var(--line);margin-bottom:20px}.sectionhead h2{font-size:27px;line-height:1.25;margin:0;letter-spacing:-.5px}.sectionhead p{color:var(--muted)}h3{font-size:18px;line-height:1.4;margin:0}p{margin:12px 0}code{font-family:Consolas,monospace;background:var(--soft);padding:2px 4px;border-radius:4px;font-size:.9em}.example,.assignment,.lab{border:1px solid var(--line);padding:17px;border-radius:12px;margin:18px 0}.example-head,.labelrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.example-head button{font-size:12px;flex-shrink:0}.python{background:#111e30;color:#ecf4ff;border-radius:9px;padding:17px;overflow:auto;font-size:14px;line-height:1.55;tab-size:4}.python code{background:none;padding:0;font-size:inherit}.output{border-left:3px solid #21976e;padding:10px 12px;background:var(--bg);border-radius:4px}.output span,small{font-size:11px;letter-spacing:.7px;font-weight:700;color:var(--muted)}pre{font-family:Consolas,monospace;white-space:pre;overflow:auto;margin:8px 0}.output pre{white-space:pre-wrap}.tablewrap{overflow:auto;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--soft)}.diagram{padding:20px;border:1px solid var(--line);border-radius:12px;text-align:center;margin:18px 0}.node{display:inline-block;background:var(--soft);padding:10px 23px;border-radius:9px;font-weight:bold}.private{border:1px solid #e67e65}.connector{font-size:25px;color:var(--accent)}.branches{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}.branches>div{border:1px solid var(--line);padding:12px;background:var(--bg);border-radius:8px}.assignment .branches{text-align:left}.assignment .branches pre{white-space:pre-wrap;overflow-wrap:anywhere}.assignment h3{margin:7px 0}.meta{color:var(--accent)}.callout{padding:13px;border-radius:9px;background:var(--soft)}.task,.option{display:flex;gap:12px;align-items:flex-start;padding:10px;border-bottom:1px solid var(--line);cursor:pointer}.task input,.option input{margin-top:5px;accent-color:#185caa}.task:has(input:checked) span{text-decoration:line-through;color:var(--muted)}progress{width:100%;accent-color:#16846b;height:12px}.control{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.control input{min-width:0;width:140px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:650}fieldset{border:1px solid var(--line);border-radius:8px;margin:18px 0;padding:12px}legend{font-weight:650;padding:0 5px}.correct{background:#d9f8e6;color:#185c35}.wrong{background:#ffe1df;color:#8d2921}#score{font-weight:750;font-size:21px}footer{padding:20px;color:var(--muted);text-align:center}#reading{position:fixed;top:0;left:0;height:3px;background:#40c7a0;z-index:10;width:0}#noResults{display:none;padding:20px}.hidden{display:none!important}@media(max-width:850px){.layout{display:block;padding:14px}.sidebar{position:static;max-height:none;margin-bottom:15px}.sidebar nav{display:flex;overflow:auto;gap:5px}.sidebar a{white-space:nowrap}.hero{padding:25px}section{padding:18px}.top{padding:8px 12px}.top strong{font-size:14px}}@media(max-width:460px){.branches{grid-auto-flow:row;grid-auto-columns:auto}.example-head h3{font-size:15px}.example{padding:12px}.top button{padding:7px}.stats{gap:15px}.hero h1{font-size:32px}}@media print{.top,.sidebar,.copy,.control,#reading,footer{display:none!important}.layout{display:block;padding:0}.hero{background:white!important;color:black;border:1px solid #aaa}.hero p,.stats strong,.stats span{color:black}.example,.assignment,fieldset{break-inside:avoid}.python{white-space:pre-wrap;background:#f0f2f4!important;color:black}section{border:none;padding:0}.hidden{display:block!important}body{background:white;color:black}}</style></head><body><div id="reading"></div><div class="top"><strong>Python Full Stack · OOP</strong><button id="theme">Dark mode</button><button id="print">Print / PDF</button></div><div class="layout"><aside class="sidebar"><input class="search" type="search" id="search" placeholder="Search topics or code" aria-label="Search lesson"><nav aria-label="Lesson sections"><a href="#polymorphism">Polymorphism</a><a href="#overriding">Method overriding</a><a href="#overloading">Method overloading</a><a href="#operators">Operator overloading and duck typing</a><a href="#encapsulation">Encapsulation &amp; access conventions</a><a href="#properties">Getters, setters and properties</a><a href="#projects">Real-world applications</a><a href="#practice">Classroom practical tasks</a><a href="#assignments">Scenario-based assignments</a><a href="#interview">Interview preparation</a><a href="#quiz">Knowledge assessment</a><a href="#revision">Quick revision</a></nav></aside><main><div class="hero"><div class="eyebrow">Python Full Stack Development · Final Year</div><h1>Polymorphism &amp;<br>Encapsulation</h1><p>Understand runtime behaviour, controlled object state and practical object-oriented design through runnable Python examples and exercises.</p><div class="stats"><span><strong>28</strong> Python programs</span><span><strong>17</strong> Practical tasks</span><span><strong>10</strong> Quiz questions</span><span><strong>2 hrs</strong> Classroom plan</span></div></div><div id="noResults">No matching sections. Try another search.</div><section id="polymorphism"><header class="sectionhead"><h2>Polymorphism</h2><p>A single interface can support multiple implementations. Python selects behaviour according to the actual object or operands.</p></header><p><strong>Poly</strong> means many; <strong>morph</strong> means forms. In a payment application, UPI, card and wallet objects might all provide <code>pay()</code>, with different implementations.</p><div class="diagram"><div class="node">pay(amount)</div><div class="connector">↓</div><div class="branches"><div>UPI<br><small>Transfer</small></div><div>Card<br><small>Card payment</small></div><div>Wallet<br><small>Balance deduction</small></div></div></div><div class="tablewrap"><table><thead><tr><th>Mechanism</th><th>Meaning</th></tr></thead><tbody><tr><td>Built-in functions</td><td>Same function supports multiple object types</td></tr><tr><td>User-defined functions</td><td>Common operation on supported inputs</td></tr><tr><td>Method overriding</td><td>Subclass replaces inherited behaviour</td></tr><tr><td>Flexible arguments</td><td>One method accepts different calls</td></tr><tr><td>Operator overloading</td><td>Custom operator implementations</td></tr><tr><td>Duck typing</td><td>Object suitability based on behaviour</td></tr></tbody></table></div><article class="example"><div class="example-head"><h3>Program 01 · Built-in len()</h3><button class="copy">Copy code</button></div><pre class="python"><code>print(len(&quot;Python&quot;))
+print(len([10, 20, 30, 40]))
+print(len((10, 20, 30)))
+print(len({&quot;name&quot;: &quot;Student&quot;, &quot;age&quot;: 21}))</code></pre><div class="output"><span>OUTPUT</span><pre>6
+4
+3
+2</pre></div><p>The function counts characters, sequence elements or dictionary keys depending on the object.</p></article><article class="example"><div class="example-head"><h3>Program 02 · Built-in max()</h3><button class="copy">Copy code</button></div><pre class="python"><code>print(max(10, 20, 30))
+print(max([45, 67, 89, 12]))
+print(max(&quot;ABC&quot;))</code></pre><div class="output"><span>OUTPUT</span><pre>30
+89
+C</pre></div><p>The same function works with comparable elements from different iterables.</p></article><article class="example"><div class="example-head"><h3>Program 03 · User-defined addition</h3><button class="copy">Copy code</button></div><pre class="python"><code>def add(a, b):
+    return a + b
+
+print(add(10, 20))
+print(add(&quot;Hello &quot;, &quot;Python&quot;))
+print(add([1, 2], [3, 4]))</code></pre><div class="output"><span>OUTPUT</span><pre>30
+Hello Python
+[1, 2, 3, 4]</pre></div><p>The + operator adds numbers but concatenates strings and lists.</p></article><article class="example"><div class="example-head"><h3>Program 04 · Default arguments</h3><button class="copy">Copy code</button></div><pre class="python"><code>def add(a, b, c=0):
+    return a + b + c
+
+print(add(10, 20))
+print(add(10, 20, 30))</code></pre><div class="output"><span>OUTPUT</span><pre>30
+60</pre></div><p>When c is omitted, it defaults to zero.</p></article><div class="tablewrap"><table><thead><tr><th>Call</th><th>a</th><th>b</th><th>c</th><th>Result</th></tr></thead><tbody><tr><td>add(10, 20)</td><td>10</td><td>20</td><td>0</td><td>30</td></tr><tr><td>add(10, 20, 30)</td><td>10</td><td>20</td><td>30</td><td>60</td></tr></tbody></table></div><article class="example"><div class="example-head"><h3>Program 05 · Common instance methods</h3><button class="copy">Copy code</button></div><pre class="python"><code>class Car:
+    def start(self):
+        print(&quot;Car started&quot;)
+
+class Bike:
+    def start(self):
+        print(&quot;Bike started&quot;)
+
+for vehicle in (Car(), Bike()):
+    vehicle.start()</code></pre><div class="output"><span>OUTPUT</span><pre>Car started
+Bike started</pre></div><p>Different classes provide the same method without requiring inheritance.</p></article></section><section id="overriding"><header class="sectionhead"><h2>Method overriding</h2><p>A subclass can redefine a method inherited from its superclass. Python chooses the implementation at runtime.</p></header><article class="example"><div class="example-head"><h3>Program 06 · Animal sound</h3><button class="copy">Copy code</button></div><pre class="python"><code>class Animal:
+    def sound(self):
+        print(&quot;Animal makes a sound&quot;)
+
+class Dog(Animal):
+    def sound(self):
+        print(&quot;Dog barks&quot;)
+
+class Cat(Animal):
+    def sound(self):
+        print(&quot;Cat meows&quot;)
+
+Animal().sound()
+Dog().sound()
+Cat().sound()</code></pre><div class="output"><span>OUTPUT</span><pre>Animal makes a sound
+Dog barks
+Cat meows</pre></div><p>Dog and Cat override the inherited sound() method.</p></article><article class="example"><div class="example-head"><h3>Program 07 · Employee salary</h3><button class="copy">Copy code</button></div><pre class="python"><code>class Employee:
+    def salary(self):
+        print(&quot;Basic salary: 25000&quot;)
+
+class Developer(Employee):
+    def salary(self):
+        print(&quot;Developer salary: 50000&quot;)
+
+class Manager(Employee):
+    def salary(self):
+        print(&quot;Manager salary: 75000&quot;)
+
+for emp in [Employee(), Developer(), Manager()]:
+    emp.salary()</code></pre><div class="output"><span>OUTPUT</span><pre>Basic salary: 25000
+Developer salary: 50000
+Manager salary: 75000</pre></div><p>Each iteration calls the implementation for the actual object.</p></article><div class="tablewrap"><table><thead><tr><th>Iteration</th><th>Object</th><th>Method called</th></tr></thead><tbody><tr><td>1</td><td>Employee</td><td>Employee.salary()</td></tr><tr><td>2</td><td>Developer</td><td>Developer.salary()</td></tr><tr><td>3</td><td>Manager</td><td>Manager.salary()</td></tr></tbody></table></div><article class="example"><div class="example-head"><h3>Program 08 · Functions and objects</h3><button class="copy">Copy code</button></div><pre class="python"><code>class Email:
+    def send(self):
+        print(&quot;Email notification&quot;)
+
+class SMS:
+    def send(self):
+        print(&quot;SMS notification&quot;)
+
+class Push:
+    def send(self):
+        print(&quot;Push notification&quot;)
+
+def notify(service):
+    service.send()
+
+notify(Email())
+notify(SMS())
+notify(Push())</code></pre><div class="output"><span>OUTPUT</span><pre>Email notification
+SMS notification
+Push notification</pre></div><p>The function depends on the send() operation, not a particular class. These are simulated notifications.</p></article></section><section id="overloading"><header class="sectionhead"><h2>Method overloading</h2><p>Traditional signature-based overloading is not directly supported in Python. A later definition of the same method name replaces an earlier one.</p></header><article class="example"><div class="example-head"><h3>Program 09 · Traditional overloading limitation</h3><button class="copy">Copy code</button></div><pre class="python"><code>class Calculator:
+    def add(self, a, b):
+        return a + b
+    def add(self, a, b, c):
+        return a + b + c
+
+obj = Calculator()
+print(obj.add(10, 20, 30))
+print(obj.add(10, 20))</code></pre><div class="output"><span>OUTPUT</span><pre>60
+TypeError: Calculator.add() missing 1 required positional argument: &#x27;c&#x27;</pre></div><p>The final call deliberately raises TypeError because the latest definition requires three arguments.</p></article><article class="example"><div class="example-head"><h3>Program 10 · Default arguments in a class</h3><button class="copy">Copy code</button></div><pre class="python"><code>class Calculator:
+    def add(self, a, b=0, c=0):
+        return a + b + c
+
+obj = Calculator()
+print(obj.add(10))
+print(obj.add(10, 20))
+print(obj.add(10, 20, 30))</code></pre><div class="output"><span>OUTPUT</span><pre>10
+30
+60</pre></div><p>Optional parameters allow more than one call pattern.</p></article><article class="example"><div class="example-head"><h3>Program 11 · Variable-length arguments</h3><button class="copy">Copy code</button></div><pre class="python"><code>class Calculator:
+    def add(self, *args):
+        total = 0
+        for number in args:
+            total += number
+        return total
+
+obj = Calculator()
+print(obj.add(10, 20))
+print(obj.add(10, 20, 30))
+print(obj.add(10, 20, 30, 40))</code></pre><div class="output"><span>OUTPUT</span><pre>30
+60
+100</pre></div><p>*args collects the positional arguments as a tuple.</p></article><div class="tablewrap"><table><thead><tr><th>Feature</th><th>Overloading-like behaviour</th><th>Overriding</th></tr></thead><tbody><tr><td>Method name</td><td>Same</td><td>Same</td></tr><tr><td>Inheritance</td><td>Not required</td><td>Required</td></tr><tr><td>Arguments</td><td>Different call patterns</td><td>Usually compatible</td></tr><tr><td>Python support</td><td>Flexible arguments / dispatch</td><td>Direct</td></tr></tbody></table></div></section><section id="operators"><header class="sectionhead"><h2>Operator overloading and duck typing</h2><p>An operator can invoke a special method on a user-defined object. Duck typing uses objects according to the operations they provide.</p></header><p>For example, <code>10 + 20</code> gives 30, <code>"Hello " + "Python"</code> concatenates text, and <code>[1, 2] + [3, 4]</code> joins two lists.</p><div class="tablewrap"><table><thead><tr><th>Operator</th><th>Special method</th></tr></thead><tbody><tr><td>+</td><td>__add__</td></tr><tr><td>-</td><td>__sub__</td></tr><tr><td>*</td><td>__mul__</td></tr><tr><td>/</td><td>__truediv__</td></tr><tr><td>//</td><td>__floordiv__</td></tr><tr><td>%</td><td>__mod__</td></tr><tr><td>**</td><td>__pow__</td></tr><tr><td>&gt;</td><td>__gt__</td></tr><tr><td>&lt;</td><td>__lt__</td></tr><tr><td>==</td><td>__eq__</td></tr><tr><td>!=</td><td>__ne__</td></tr></tbody></table></div><article class="example"><div class="example-head"><h3>Program 12 · Adding objects</h3><button class="copy">Copy code</button></div><pre class="python"><code>class Number:
+    def __init__(self, value):
+        self.value = value
+    def __add__(self, other):
+        if not isinstance(other, Number):
+            return NotImplemented
+        return self.value + other.value
+
+obj1 = Number(100)
+obj2 = Number(200)
+print(obj1 + obj2)</code></pre><div class="output"><span>OUTPUT</span><pre>300</pre></div><p>obj1 + obj2 invokes obj1.__add__(obj2) for these operands, returning 300.</p></article><article class="example"><div class="example-head"><h3>Program 13 · Comparing salaries</h3><button class="copy">Copy code</button></div><pre class="python"><code>class Employee:
+    def __init__(self, salary):
+        self.salary = salary
+    def __gt__(self, other):
+        if not isinstance(other, Employee):
+            return NotImplemented
+        return self.salary &gt; other.salary
+
+emp1 = Employee(50000)
+emp2 = Employee(35000)
+print(emp1 &gt; emp2)</code></pre><div class="output"><span>OUTPUT</span><pre>True</pre></div><p>The greater-than operator compares the salary attributes.</p></article><article class="example"><div class="example-head"><h3>Program 14 · Duck typing</h3><button class="copy">Copy code</button></div><pre class="python"><code>class Duck:
+    def walk(self):
+        print(&quot;Duck is walking&quot;)
+
+class Person:
+    def walk(self):
+        print(&quot;Person is walking&quot;)
+
+def walking(obj):
+    obj.walk()
+
+walking(Duck())
+walking(Person())</code></pre><div class="output"><span>OUTPUT</span><pre>Duck is walking
+Person is walking</pre></div><p>Both unrelated classes support walk(), so the same function works for each.</p></article><p><strong>Benefits:</strong> extensibility, reusable interfaces, fewer type-specific branches and easier maintenance.</p></section><section id="encapsulation"><header class="sectionhead"><h2>Encapsulation &amp; access conventions</h2><p>Encapsulation groups data and operations in a class and gives the caller controlled ways to access object state.</p></header><p>A bank balance should change through validated deposit and withdrawal methods rather than unrestricted assignments. Python uses conventions, not strictly enforced access modifiers.</p><div class="diagram"><div class="node private">Internal state: __balance</div><div class="connector">↑</div><div class="branches"><div>deposit()</div><div>withdraw()</div><div>get_balance()</div></div><p>Public methods control access to state.</p></div><div class="tablewrap"><table><thead><tr><th>Convention</th><th>Syntax</th><th>Outside access</th></tr></thead><tbody><tr><td>Public</td><td>self.name</td><td>Normal access</td></tr><tr><td>Protected-style</td><td>self._name</td><td>Possible; intended for internal use</td></tr><tr><td>Private-style</td><td>self.__name</td><td>Name-mangled; not normally accessed by original name</td></tr></tbody></table></div><article class="example"><div class="example-head"><h3>Program 15 · Public members</h3><button class="copy">Copy code</button></div><pre class="python"><code>class Student:
+    def __init__(self):
+        self.name = &quot;Student&quot;
+        self.marks = 85
+
+obj = Student()
+print(obj.name)
+print(obj.marks)
+obj.marks = 95
+print(obj.marks)
+obj.marks = -100
+print(obj.marks)</code></pre><div class="output"><span>OUTPUT</span><pre>Student
+85
+95
+-100</pre></div><p>Public attributes can be modified directly, including invalid values if no validation exists.</p></article><article class="example"><div class="example-head"><h3>Program 16 · Protected-style attributes</h3><button class="copy">Copy code</button></div><pre class="python"><code>class Parent:
+    def __init__(self):
+        self._value = 100
+
+class Child(Parent):
+    def display(self):
+        print(&quot;Protected value:&quot;, self._value)
+
+Child().display()</code></pre><div class="output"><span>OUTPUT</span><pre>Protected value: 100</pre></div><p>A single underscore indicates internal use. Subclasses can access this attribute normally.</p></article><article class="example"><div class="example-head"><h3>Program 17 · Updating a protected-style attribute</h3><button class="copy">Copy code</button></div><pre class="python"><code>class Employee:
+    def __init__(self):
+        self._salary = 30000
+
+class Developer(Employee):
+    def update_salary(self):
+        self._salary = 50000
+    def display(self):
+        print(&quot;Salary:&quot;, self._salary)
+
+obj = Developer()
+obj.display()
+obj.update_salary()
+obj.display()
+print(obj._salary)</code></pre><div class="output"><span>OUTPUT</span><pre>Salary: 30000
+Salary: 50000
+50000</pre></div><p>Outside access is possible, but callers should normally respect the internal-use convention.</p></article><article class="example"><div class="example-head"><h3>Program 18 · Private-style attributes</h3><button class="copy">Copy code</button></div><pre class="python"><code>class Student:
+    def __init__(self):
+        self.name = &quot;Student&quot;
+        self.__marks = 90
+    def display(self):
+        print(&quot;Marks:&quot;, self.__marks)
+
+obj = Student()
+print(obj.name)
+obj.display()
+print(obj.__marks)</code></pre><div class="output"><span>OUTPUT</span><pre>Student
+Marks: 90
+AttributeError: &#x27;Student&#x27; object has no attribute &#x27;__marks&#x27;</pre></div><p>The last statement intentionally raises AttributeError because the original name is mangled.</p></article><article class="example"><div class="example-head"><h3>Program 19 · Private attributes in subclasses</h3><button class="copy">Copy code</button></div><pre class="python"><code>class Parent:
+    def __init__(self):
+        self.__value = 100
+
+class Child(Parent):
+    def display(self):
+        print(self.__value)
+
+Child().display()</code></pre><div class="output"><span>OUTPUT</span><pre>AttributeError: &#x27;Child&#x27; object has no attribute &#x27;_Child__value&#x27;</pre></div><p>Child.__value is mangled differently from Parent.__value. Use a public getter to access the parent value.</p></article><div class="callout"><strong>Correct approach:</strong> Define <code>get_value(self)</code> in Parent to return <code>self.__value</code>, then call <code>self.get_value()</code> in Child.</div><article class="example"><div class="example-head"><h3>Program 20 · Name mangling</h3><button class="copy">Copy code</button></div><pre class="python"><code>class Employee:
+    def __init__(self):
+        self.__salary = 50000
+
+obj = Employee()
+print(obj._Employee__salary)</code></pre><div class="output"><span>OUTPUT</span><pre>50000</pre></div><p>Name mangling discourages accidental access and avoids subclass naming conflicts. It is not a security boundary.</p></article><article class="example"><div class="example-head"><h3>Program 21 · Private methods</h3><button class="copy">Copy code</button></div><pre class="python"><code>class Employee:
+    def __calculate_bonus(self):
+        return 5000
+    def display(self):
+        print(&quot;Bonus:&quot;, self.__calculate_bonus())
+
+Employee().display()</code></pre><div class="output"><span>OUTPUT</span><pre>Bonus: 5000</pre></div><p>The public display() method calls an internal method. Direct access using the original private-style name raises AttributeError.</p></article></section><section id="properties"><header class="sectionhead"><h2>Getters, setters and properties</h2><p>Getters retrieve internal attributes; setters allow controlled changes with validation.</p></header><article class="example"><div class="example-head"><h3>Program 22 · Getter method</h3><button class="copy">Copy code</button></div><pre class="python"><code>class Student:
+    def __init__(self):
+        self.__marks = 85
+    def get_marks(self):
+        return self.__marks
+
+obj = Student()
+print(obj.get_marks())</code></pre><div class="output"><span>OUTPUT</span><pre>85</pre></div><p>The caller reads the stored marks through a public interface.</p></article><article class="example"><div class="example-head"><h3>Program 23 · Setter method</h3><button class="copy">Copy code</button></div><pre class="python"><code>class Student:
+    def __init__(self):
+        self.__marks = 0
+    def set_marks(self, marks):
+        self.__marks = marks
+    def get_marks(self):
+        return self.__marks
+
+obj = Student()
+obj.set_marks(90)
+print(obj.get_marks())</code></pre><div class="output"><span>OUTPUT</span><pre>90</pre></div><p>This setter updates the value; it still needs validation.</p></article><article class="example"><div class="example-head"><h3>Program 24 · Validated getter and setter</h3><button class="copy">Copy code</button></div><pre class="python"><code>class Student:
+    def __init__(self):
+        self.__marks = 0
+    def set_marks(self, marks):
+        if 0 &lt;= marks &lt;= 100:
+            self.__marks = marks
+        else:
+            print(&quot;Invalid marks&quot;)
+    def get_marks(self):
+        return self.__marks
+
+obj = Student()
+obj.set_marks(85)
+print(obj.get_marks())
+obj.set_marks(150)
+print(obj.get_marks())
+obj.set_marks(-20)
+print(obj.get_marks())</code></pre><div class="output"><span>OUTPUT</span><pre>85
+Invalid marks
+85
+Invalid marks
+85</pre></div><p>Invalid values leave the previous state unchanged.</p></article><div class="tablewrap"><table><thead><tr><th>Operation</th><th>Validation</th><th>Stored marks</th></tr></thead><tbody><tr><td>Creation</td><td>Initial value</td><td>0</td></tr><tr><td>set_marks(85)</td><td>Valid</td><td>85</td></tr><tr><td>set_marks(150)</td><td>Invalid</td><td>85</td></tr><tr><td>set_marks(-20)</td><td>Invalid</td><td>85</td></tr></tbody></table></div><div class="lab"><h3>Try it: Marks validation</h3><label for="marks">Enter marks (0–100)</label><div class="control"><input type="number" id="marks" value="85"><button id="setMarks">Set marks</button><button id="resetMarks" class="secondary">Reset</button></div><p>Stored marks: <strong id="storedMarks">0</strong>/100</p><progress id="markProgress" value="0" max="100"></progress><p id="marksMsg" aria-live="polite"></p></div><article class="example"><div class="example-head"><h3>Program 25 · Property decorator</h3><button class="copy">Copy code</button></div><pre class="python"><code>class Employee:
+    def __init__(self, salary):
+        self.salary = salary
+    @property
+    def salary(self):
+        return self.__salary
+    @salary.setter
+    def salary(self, value):
+        if value &gt;= 0:
+            self.__salary = value
+        else:
+            raise ValueError(&quot;Invalid salary&quot;)
+
+obj = Employee(30000)
+print(obj.salary)
+obj.salary = 45000
+print(obj.salary)
+try:
+    obj.salary = -5000
+except ValueError as e:
+    print(e)</code></pre><div class="output"><span>OUTPUT</span><pre>30000
+45000
+Invalid salary</pre></div><p>Properties support validation while preserving ordinary attribute syntax.</p></article><div class="tablewrap"><table><thead><tr><th>Getter/setter methods</th><th>Property</th></tr></thead><tbody><tr><td>obj.get_salary()</td><td>obj.salary</td></tr><tr><td>obj.set_salary(50000)</td><td>obj.salary = 50000</td></tr><tr><td>Explicit method call</td><td>Managed attribute access</td></tr></tbody></table></div><div class="tablewrap"><table><thead><tr><th>Encapsulation</th><th>Abstraction</th></tr></thead><tbody><tr><td>Controls object state</td><td>Hides implementation complexity</td></tr><tr><td>Managed attributes and methods</td><td>Interfaces and abstract methods</td></tr><tr><td>Example: account balance</td><td>Example: withdrawal interface</td></tr></tbody></table></div></section><section id="projects"><header class="sectionhead"><h2>Real-world applications</h2><p>Practice these complete programs to combine the concepts in application-oriented scenarios.</p></header><article class="example"><div class="example-head"><h3>Program 26 · Banking management system</h3><button class="copy">Copy code</button></div><pre class="python"><code>class BankAccount:
+    def __init__(self, name, balance):
+        if balance &lt; 0:
+            raise ValueError(&quot;Invalid opening balance&quot;)
+        self.name = name
+        self.__balance = balance
+    def deposit(self, amount):
+        if amount &gt; 0:
+            self.__balance += amount
+            print(&quot;Deposit successful&quot;)
+        else:
+            print(&quot;Invalid amount&quot;)
+    def withdraw(self, amount):
+        if amount &lt;= 0:
+            print(&quot;Invalid amount&quot;)
+        elif amount &gt; self.__balance:
+            print(&quot;Insufficient balance&quot;)
+        else:
+            self.__balance -= amount
+            print(&quot;Withdrawal successful&quot;)
+    def get_balance(self):
+        return self.__balance
+
+obj = BankAccount(&quot;Account holder&quot;, 10000)
+obj.deposit(5000)
+obj.withdraw(3000)
+obj.withdraw(20000)
+print(&quot;Balance:&quot;, obj.get_balance())</code></pre><div class="output"><span>OUTPUT</span><pre>Deposit successful
+Withdrawal successful
+Insufficient balance
+Balance: 12000</pre></div><p>A private-style balance changes only through validated methods in normal use. Educational integer-rupee example, not a production banking system.</p></article><div class="tablewrap"><table><thead><tr><th>Operation</th><th>Amount</th><th>Balance</th></tr></thead><tbody><tr><td>Opening</td><td>10000</td><td>10000</td></tr><tr><td>Deposit</td><td>5000</td><td>15000</td></tr><tr><td>Withdrawal</td><td>3000</td><td>12000</td></tr><tr><td>Rejected withdrawal</td><td>20000</td><td>12000</td></tr></tbody></table></div><article class="example"><div class="example-head"><h3>Program 27 · Shape area calculator</h3><button class="copy">Copy code</button></div><pre class="python"><code>import math
+
+class Rectangle:
+    def __init__(self, length, breadth):
+        self.length = length
+        self.breadth = breadth
+    def area(self):
+        return self.length * self.breadth
+
+class Circle:
+    def __init__(self, radius):
+        self.radius = radius
+    def area(self):
+        return math.pi * self.radius ** 2
+
+class Square:
+    def __init__(self, side):
+        self.side = side
+    def area(self):
+        return self.side ** 2
+
+for shape in [Rectangle(10, 5), Circle(7), Square(6)]:
+    print(f&quot;Area: {shape.area():.2f}&quot;)</code></pre><div class="output"><span>OUTPUT</span><pre>Area: 50.00
+Area: 153.94
+Area: 36.00</pre></div><p>All three classes support area(), but their formulas differ.</p></article><article class="example"><div class="example-head"><h3>Program 28 · Employee payroll system</h3><button class="copy">Copy code</button></div><pre class="python"><code>class Employee:
+    def calculate_salary(self):
+        raise NotImplementedError
+
+class PermanentEmployee(Employee):
+    def __init__(self, salary):
+        if salary &lt; 0:
+            raise ValueError(&quot;Invalid salary&quot;)
+        self.__salary = salary
+    def calculate_salary(self):
+        return self.__salary * 1.20
+
+class ContractEmployee(Employee):
+    def __init__(self, days, wage):
+        if days &lt; 0 or wage &lt; 0:
+            raise ValueError(&quot;Invalid input&quot;)
+        self.__days = days
+        self.__wage = wage
+    def calculate_salary(self):
+        return self.__days * self.__wage
+
+employees = [PermanentEmployee(30000),
+             ContractEmployee(25, 1000)]
+for emp in employees:
+    print(&quot;Salary:&quot;, emp.calculate_salary())</code></pre><div class="output"><span>OUTPUT</span><pre>Salary: 36000.0
+Salary: 25000</pre></div><p>Combines inheritance, overriding, validation and encapsulated salary-related data.</p></article></section><section id="practice"><header class="sectionhead"><h2>Classroom practical tasks</h2><p>Implement these tasks independently. Check off each completed program.</p></header><div class="lab"><div class="labelrow"><strong>Completed tasks</strong><span id="taskCount">0 / 10</span></div><progress id="taskProgress" max="10" value="0"></progress><label class="task"><input type="checkbox" data-task="0"><span><strong>Calculator</strong><br>Addition and multiplication using *args.</span></label><label class="task"><input type="checkbox" data-task="1"><span><strong>Animal sounds</strong><br>Dog, Cat and Lion with different sound() methods.</span></label><label class="task"><input type="checkbox" data-task="2"><span><strong>Shapes</strong><br>Circle, Rectangle and Triangle with area().</span></label><label class="task"><input type="checkbox" data-task="3"><span><strong>Vehicles</strong><br>Car, Bike and Bus with start() and stop().</span></label><label class="task"><input type="checkbox" data-task="4"><span><strong>Student marks</strong><br>Private marks with validation 0–100.</span></label><label class="task"><input type="checkbox" data-task="5"><span><strong>Employee records</strong><br>Private salary with getter and setter.</span></label><label class="task"><input type="checkbox" data-task="6"><span><strong>ATM</strong><br>Validated deposits, withdrawals and balance enquiry.</span></label><label class="task"><input type="checkbox" data-task="7"><span><strong>Inventory</strong><br>Prevent invalid stock operations.</span></label><label class="task"><input type="checkbox" data-task="8"><span><strong>Complex numbers</strong><br>Overload + to add two complex numbers.</span></label><label class="task"><input type="checkbox" data-task="9"><span><strong>Payroll</strong><br>Calculate permanent and contract employee salaries.</span></label></div></section><section id="assignments"><header class="sectionhead"><h2>Scenario-based assignments</h2><p>Use classes and objects. Validate inputs, handle boundary cases, and match the sample output.</p></header><article class="assignment"><span class="meta">TASK 01 · Easy · Method overriding</span><h3>E-commerce discount</h3><p>Regular: 5%, Premium: 10%, VIP: 20%. Implement calculate_bill() for each customer category.</p><div class="branches"><div><small>SAMPLE INPUT</small><pre>Premium
+5000</pre></div><div><small>EXPECTED OUTPUT</small><pre>Discount: 500
+Final Bill: 4500</pre></div></div></article><article class="assignment"><span class="meta">TASK 02 · Easy · Encapsulation</span><h3>Student marks</h3><p>Update private marks only when the value is between 0 and 100. Retain old marks when input is invalid.</p><div class="branches"><div><small>SAMPLE INPUT</small><pre>85
+150</pre></div><div><small>EXPECTED OUTPUT</small><pre>Marks updated: 85
+Invalid marks
+Current marks: 85</pre></div></div></article><article class="assignment"><span class="meta">TASK 03 · Medium · Polymorphism</span><h3>Cab booking</h3><p>Bike: ₹8/km, Auto: ₹12/km, Car: ₹18/km. Override calculate_fare().</p><div class="branches"><div><small>SAMPLE INPUT</small><pre>Car
+15</pre></div><div><small>EXPECTED OUTPUT</small><pre>Total Fare: 270</pre></div></div></article><article class="assignment"><span class="meta">TASK 04 · Medium · Encapsulation</span><h3>Digital wallet</h3><p>First value is opening balance, second is deposit, third is payment. Reject non-positive transactions and insufficient balance.</p><div class="branches"><div><small>SAMPLE INPUT</small><pre>5000
+1000
+2500</pre></div><div><small>EXPECTED OUTPUT</small><pre>Money added successfully
+Payment successful
+Available Balance: 3500</pre></div></div></article><article class="assignment"><span class="meta">TASK 05 · Medium · Encapsulation</span><h3>Inventory</h3><p>Private price and stock. Implement add_stock(), sell_product(), update_price(), get_stock(). Reject negative amounts and overselling.</p><div class="branches"><div><small>SAMPLE INPUT</small><pre>100
+50
+30</pre></div><div><small>EXPECTED OUTPUT</small><pre>Available Stock: 120</pre></div></div></article><article class="assignment"><span class="meta">TASK 06 · Medium · Operator overloading</span><h3>Shopping cart</h3><p>Create a Product class and overload + to return the combined price of two products.</p><div class="branches"><div><small>SAMPLE INPUT</small><pre>Laptop 45000
+Mouse 1500</pre></div><div><small>EXPECTED OUTPUT</small><pre>Total Price: 46500</pre></div></div></article><article class="assignment"><span class="meta">TASK 07 · Advanced · Combined OOP</span><h3>Electricity billing</h3><p>Domestic: ₹5/unit, Commercial: ₹8/unit, Industrial: ₹12/unit. Encapsulate units and reject negatives; override calculate_bill().</p><div class="branches"><div><small>SAMPLE INPUT</small><pre>Commercial
+200</pre></div><div><small>EXPECTED OUTPUT</small><pre>Electricity Bill: 1600</pre></div></div></article></section><section id="interview"><header class="sectionhead"><h2>Interview preparation</h2><p>Revise these concise answers and explain each with an example.</p></header><details><summary>What is polymorphism?</summary><p>One common interface with multiple behaviours.</p></details><details><summary>What is encapsulation?</summary><p>Controlled access to state bundled with operations.</p></details><details><summary>Does Python support traditional method overloading?</summary><p>No; flexible arguments and dispatch can approximate it.</p></details><details><summary>What is overriding?</summary><p>A subclass redefines an inherited method.</p></details><details><summary>What is operator overloading?</summary><p>Customizing operator behaviour with special methods.</p></details><details><summary>What is duck typing?</summary><p>Using objects according to supported operations.</p></details><details><summary>What is name mangling?</summary><p>Transforming applicable double-underscore names with the defining class name.</p></details><details><summary>Are private-style attributes inaccessible externally?</summary><p>No, their mangled names can still be accessed.</p></details><details><summary>What does a single underscore mean?</summary><p>Internal-use convention.</p></details><details><summary>What is a getter?</summary><p>A method to retrieve an attribute.</p></details><details><summary>What is a setter?</summary><p>A method to update an attribute, optionally with validation.</p></details><details><summary>What is @property?</summary><p>A decorator for managed attribute access.</p></details><details><summary>Which method overloads addition?</summary><p>__add__().</p></details><details><summary>Is inheritance required for polymorphism?</summary><p>No.</p></details><details><summary>Does Python have a private keyword?</summary><p>No.</p></details></section><section id="quiz"><header class="sectionhead"><h2>Knowledge assessment</h2><p>Select one answer for each question, then submit to see your score.</p></header><form id="quizForm"><fieldset data-answer="1"><legend>1. Which concept supports multiple behaviours?</legend><label class="option"><input required type="radio" name="q0" value="0">Inheritance</label><label class="option"><input required type="radio" name="q0" value="1">Polymorphism</label><label class="option"><input required type="radio" name="q0" value="2">Encapsulation</label><label class="option"><input required type="radio" name="q0" value="3">Iteration</label></fieldset><fieldset data-answer="2"><legend>2. Which prefix indicates internal use?</legend><label class="option"><input required type="radio" name="q1" value="0">#</label><label class="option"><input required type="radio" name="q1" value="1">__</label><label class="option"><input required type="radio" name="q1" value="2">_</label><label class="option"><input required type="radio" name="q1" value="3">@</label></fieldset><fieldset data-answer="2"><legend>3. Which method implements +?</legend><label class="option"><input required type="radio" name="q2" value="0">__sum__</label><label class="option"><input required type="radio" name="q2" value="1">__plus__</label><label class="option"><input required type="radio" name="q2" value="2">__add__</label><label class="option"><input required type="radio" name="q2" value="3">add</label></fieldset><fieldset data-answer="1"><legend>4. Two methods with the same name in a class?</legend><label class="option"><input required type="radio" name="q3" value="0">Both remain</label><label class="option"><input required type="radio" name="q3" value="1">Latest definition replaces earlier one</label><label class="option"><input required type="radio" name="q3" value="2">Compilation error</label><label class="option"><input required type="radio" name="q3" value="3">Both execute</label></fieldset><fieldset data-answer="2"><legend>5. Which mechanism transforms private-style names?</legend><label class="option"><input required type="radio" name="q4" value="0">Inheritance</label><label class="option"><input required type="radio" name="q4" value="1">Compilation</label><label class="option"><input required type="radio" name="q4" value="2">Name mangling</label><label class="option"><input required type="radio" name="q4" value="3">Recursion</label></fieldset><fieldset data-answer="1"><legend>6. Which decorator enables managed attributes?</legend><label class="option"><input required type="radio" name="q5" value="0">@private</label><label class="option"><input required type="radio" name="q5" value="1">@property</label><label class="option"><input required type="radio" name="q5" value="2">@class</label><label class="option"><input required type="radio" name="q5" value="3">@public</label></fieldset><fieldset data-answer="1"><legend>7. Which does not require inheritance?</legend><label class="option"><input required type="radio" name="q6" value="0">Overriding</label><label class="option"><input required type="radio" name="q6" value="1">Duck typing</label><label class="option"><input required type="radio" name="q6" value="2">Subclass overriding</label><label class="option"><input required type="radio" name="q6" value="3">All require inheritance</label></fieldset><fieldset data-answer="1"><legend>8. What does a getter do?</legend><label class="option"><input required type="radio" name="q7" value="0">Delete data</label><label class="option"><input required type="radio" name="q7" value="1">Retrieve data</label><label class="option"><input required type="radio" name="q7" value="2">Create objects</label><label class="option"><input required type="radio" name="q7" value="3">Import modules</label></fieldset><fieldset data-answer="2"><legend>9. Which is private-style?</legend><label class="option"><input required type="radio" name="q8" value="0">self.name</label><label class="option"><input required type="radio" name="q8" value="1">self._name</label><label class="option"><input required type="radio" name="q8" value="2">self.__name</label><label class="option"><input required type="radio" name="q8" value="3">self.name_</label></fieldset><fieldset data-answer="0"><legend>10. What concept controls state?</legend><label class="option"><input required type="radio" name="q9" value="0">Encapsulation</label><label class="option"><input required type="radio" name="q9" value="1">Iteration</label><label class="option"><input required type="radio" name="q9" value="2">Recursion</label><label class="option"><input required type="radio" name="q9" value="3">Compilation</label></fieldset><div class="control"><button type="submit">Submit assessment</button><button type="reset" class="secondary">Retake</button></div><p id="score" aria-live="polite"></p></form></section><section id="revision"><header class="sectionhead"><h2>Quick revision</h2><p>Key distinctions to remember in coding interviews and full stack development.</p></header><div class="tablewrap"><table><thead><tr><th>Concept</th><th>Remember</th></tr></thead><tbody><tr><td>Polymorphism</td><td>One interface, multiple behaviours</td></tr><tr><td>Overriding</td><td>Redefine an inherited method</td></tr><tr><td>Overloading-like behaviour</td><td>Default arguments, *args and dispatch</td></tr><tr><td>Duck typing</td><td>Behaviour matters more than class</td></tr><tr><td>Encapsulation</td><td>State + methods + controlled access</td></tr><tr><td>Public</td><td>name</td></tr><tr><td>Protected-style</td><td>_name</td></tr><tr><td>Private-style</td><td>__name (name mangling)</td></tr><tr><td>Getter / setter</td><td>Read / validate and update</td></tr><tr><td>Property</td><td>Natural attribute syntax with control</td></tr></tbody></table></div><div class="tablewrap"><table><thead><tr><th>Time</th><th>Class activity</th></tr></thead><tbody><tr><td>9:30–9:40</td><td>OOP revision</td></tr><tr><td>9:40–10:00</td><td>Functions and objects</td></tr><tr><td>10:00–10:15</td><td>Overloading and overriding</td></tr><tr><td>10:15–10:30</td><td>Operators and duck typing</td></tr><tr><td>10:30–10:45</td><td>Encapsulation</td></tr><tr><td>10:45–11:00</td><td>Name mangling, getters and setters</td></tr><tr><td>11:00–11:15</td><td>Banking example</td></tr><tr><td>11:15–11:25</td><td>Practice</td></tr><tr><td>11:25–11:30</td><td>Revision and homework</td></tr></tbody></table></div></section><footer>Python OOP · Practice, understand, apply.</footer></main></div><script>const $=id=>document.getElementById(id);let dark=false;try{dark=localStorage.getItem('oop-theme')==='dark'}catch{}function theme(){document.body.classList.toggle('dark',dark);$('theme').textContent=dark?'Light mode':'Dark mode'}theme();$('theme').onclick=()=>{dark=!dark;theme();try{localStorage.setItem('oop-theme',dark?'dark':'light')}catch{}};$('print').onclick=()=>window.print();document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const code=b.closest('.example').querySelector('code').textContent;try{await navigator.clipboard.writeText(code)}catch{const t=document.createElement('textarea');t.value=code;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok){b.textContent='Select code to copy';return}}b.textContent='Copied!';setTimeout(()=>b.textContent='Copy code',1300)});$('search').oninput=e=>{const q=e.target.value.toLowerCase().trim();let n=0;document.querySelectorAll('main section').forEach(s=>{const show=s.textContent.toLowerCase().includes(q);s.classList.toggle('hidden',!show);if(show)n++});$('noResults').style.display=n?'none':'block'};function scroll(){const max=document.documentElement.scrollHeight-innerHeight;$('reading').style.width=(max>0?100*scrollY/max:0)+'%';let active=null;document.querySelectorAll('main section:not(.hidden)').forEach(s=>{if(s.getBoundingClientRect().top<150)active=s.id});document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+active))}addEventListener('scroll',scroll,{passive:true});scroll();let marks=0;$('setMarks').onclick=()=>{const inp=$('marks'),v=Number(inp.value);if(inp.value.trim()&&Number.isFinite(v)&&v>=0&&v<=100){marks=v;$('marksMsg').textContent='Valid marks. Updated.'}else{$('marksMsg').textContent='Invalid marks. Previous value retained.'}$('storedMarks').textContent=marks;$('markProgress').value=marks};$('resetMarks').onclick=()=>{marks=0;$('storedMarks').textContent=0;$('markProgress').value=0;$('marks').value=85;$('marksMsg').textContent=''};const tasks=[...document.querySelectorAll('[data-task]')];try{const saved=JSON.parse(localStorage.getItem('oop-tasks')||'[]');tasks.forEach((t,i)=>t.checked=!!saved[i])}catch{}function updateTasks(){const n=tasks.filter(t=>t.checked).length;$('taskCount').textContent=n+' / '+tasks.length;$('taskProgress').value=n;try{localStorage.setItem('oop-tasks',JSON.stringify(tasks.map(t=>t.checked)))}catch{}}tasks.forEach(t=>t.onchange=updateTasks);updateTasks();$('quizForm').onsubmit=e=>{e.preventDefault();let n=0;document.querySelectorAll('#quizForm fieldset').forEach(f=>{const a=f.dataset.answer;const checked=f.querySelector('input:checked');if(checked?.value===a)n++;f.querySelectorAll('input').forEach(i=>{i.parentElement.classList.toggle('correct',i.value===a);i.parentElement.classList.toggle('wrong',i.checked&&i.value!==a)})});$('score').textContent='Score: '+n+' / 10'};$('quizForm').onreset=()=>{document.querySelectorAll('.option').forEach(o=>o.classList.remove('correct','wrong'));$('score').textContent=''};</script></body></html>
